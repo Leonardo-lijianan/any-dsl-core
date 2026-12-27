@@ -29,7 +29,7 @@ if (!workspaceInfo?.isDirectory()) {
   process.exit(2);
 }
 
-const schemaDirectory = join(packageRoot, 'assets', 'adc', 'schemas');
+const schemaDirectory = join(packageRoot, 'assets', 'schemas');
 const vscodePath = join(workspaceRoot, '.vscode', 'settings.json');
 const zedPath = join(workspaceRoot, '.zed', 'settings.json');
 
