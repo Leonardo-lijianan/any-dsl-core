@@ -1,0 +1,15 @@
+{
+  "lsp": {
+    "yaml-language-server": {
+      "settings": {
+        "yaml": {
+          "schemaStore": { "enable": false },
+          "schemas": {
+            "any-dsl-core/assets/schemas/adc.schema.yaml": ["**/*.adc.yaml"],
+            "any-dsl-core/assets/schemas/adc.config.schema.yaml": ["**/adc.config.yaml"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "any-dsl-core",
+  "version": "0.1.0",
+  "description": "Generic schema-driven DSL validation core",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "bin": {
+    "adc-validate": "./bin/adc-validate.mjs",
+    "adc-init-lsp": "./bin/adc-init-lsp.mjs"
+  },
+  "files": [
+    "dist/",
+    "assets/",
+    "bin/",
+    "lsp/",
+    "docs/adc-spec-format.md",
+    "docs/project-and-code-conventions.md"
+  ],
+  "scripts": {
+    "build": "npm run gen:types && npm run gen:browser && tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "gen:types": "node scripts/gen-types.mjs",
+    "gen:browser": "node scripts/gen-browser-assets.mjs",
+    "gen:core": "node scripts/gen-core.mjs",
+    "validate:adc": "node bin/adc-validate.mjs",
+    "init:lsp": "node bin/adc-init-lsp.mjs",
+    "dev": "tsc --watch -p tsconfig.json",
+    "lint": "biome lint .",
+    "format:check": "biome format .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
+ },
+ "dependencies": {
+   "ajv": "^8.20.0",
+   "yaml": "^2.9.1"
+ },
+ "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+   "@types/node": "^26.6.12",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.0.2"
+  }
+}
