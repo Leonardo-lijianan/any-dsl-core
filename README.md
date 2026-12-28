@@ -67,4 +67,7 @@ Run these commands from this package's folder:
 npm run build
 npm run validate:adc -- assets/schemas/core.adc.yaml
 npm run init:lsp -- ../your-workspace
+
+npx adc-validate assets/schemas/core.adc.yaml
+npx adc-init-lsp ../layout-dsl-core
 ```

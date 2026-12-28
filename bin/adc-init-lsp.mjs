@@ -112,6 +112,23 @@ const zedTemplateYaml = asRecord(
 );
 const zedTemplateSchemas = asRecord(zedTemplateYaml.schemas, 'Zed template yaml.schemas');
 
+const managedSchemaFiles = new Set(
+  [...Object.keys(vscodeTemplateSchemas), ...Object.keys(zedTemplateSchemas)].map((file) =>
+    basename(file.replace(/\\/g, '/')),
+  ),
+);
+
+function withoutManagedSchemas(schemas) {
+  return Object.fromEntries(
+    Object.entries(schemas).filter(([key]) => {
+      const normalized = key.replace(/\\/g, '/');
+      return !(
+        managedSchemaFiles.has(basename(normalized)) && normalized.includes('any-dsl-core/')
+      );
+    }),
+  );
+}
+
 function prepareVscode(existing) {
   const settings = existing === null ? {} : asRecord(existing, `${vscodePath}: settings`);
   const currentSchemas =
@@ -119,7 +136,7 @@ function prepareVscode(existing) {
       ? {}
       : asRecord(settings['yaml.schemas'], `${vscodePath}: yaml.schemas`);
   settings['yaml.schemas'] = {
-    ...currentSchemas,
+    ...withoutManagedSchemas(currentSchemas),
     ...mapSchemas(vscodeTemplateSchemas),
   };
   if (!Object.hasOwn(settings, 'yaml.schemaStore.enable')) {
@@ -144,7 +161,7 @@ function prepareZed(existing) {
       ? {}
       : asRecord(yaml.schemas, `${zedPath}: lsp.settings.yaml.schemas`);
   yaml.schemas = {
-    ...currentSchemas,
+    ...withoutManagedSchemas(currentSchemas),
     ...mapSchemas(zedTemplateSchemas),
   };
   if (!Object.hasOwn(schemaStore, 'enable')) {

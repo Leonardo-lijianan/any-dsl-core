@@ -2,6 +2,25 @@
   "name": "any-dsl-core",
   "version": "0.1.0",
   "description": "Generic schema-driven DSL validation core",
+  "license": "Apache-2.0",
+  "author": "Leonardo <3572113478@qq.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leonardo-lijianan/any-dsl-core.git"
+  },
+  "homepage": "https://github.com/Leonardo-lijianan/any-dsl-core#readme",
+  "bugs": {
+    "url": "https://github.com/Leonardo-lijianan/any-dsl-core/issues"
+  },
+  "keywords": [
+    "dsl",
+    "schema",
+    "yaml",
+    "validation",
+    "meta-schema",
+    "json-schema",
+    "any-dsl-core"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,6 +47,12 @@
     "docs/adc-spec-format.md",
     "docs/project-and-code-conventions.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "npm run gen:types && npm run gen:browser && tsc -p tsconfig.json",
     "test": "npm run build && node --test",

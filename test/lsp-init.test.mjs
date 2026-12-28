@@ -52,7 +52,7 @@ test('adc-init-lsp writes schema mappings for VS Code and Zed', async () => {
   }
 });
 
-test('adc-init-lsp preserves unrelated settings and is idempotent', async () => {
+test('adc-init-lsp replaces stale mappings, preserves unrelated settings, and is idempotent', async () => {
   const directory = await workspace();
   try {
     await mkdir(join(directory, '.vscode'));
@@ -62,7 +62,11 @@ test('adc-init-lsp preserves unrelated settings and is idempotent', async () => 
       JSON.stringify({
         'editor.tabSize': 4,
         'yaml.schemaStore.enable': true,
-        'yaml.schemas': { './custom.schema.json': ['**/custom.yaml'] },
+        'yaml.schemas': {
+          './custom.schema.json': ['**/custom.yaml'],
+          './old/any-dsl-core/assets/schemas/adc.schema.yaml': ['**/*.adc.yaml'],
+          './old/any-dsl-core/assets/schemas/adc.config.schema.yaml': ['**/adc.config.yaml'],
+        },
       }),
     );
     await writeFile(
@@ -74,7 +78,13 @@ test('adc-init-lsp preserves unrelated settings and is idempotent', async () => 
             settings: {
               yaml: {
                 schemaStore: { enable: true },
-                schemas: { './custom.schema.json': ['**/custom.yaml'] },
+                schemas: {
+                  './custom.schema.json': ['**/custom.yaml'],
+                  'any-dsl-core/assets/schemas/adc.schema.yaml': ['**/*.adc.yaml'],
+                  './old/any-dsl-core/assets/schemas/adc.config.schema.yaml': [
+                    '**/adc.config.yaml',
+                  ],
+                },
               },
             },
           },
@@ -87,6 +97,13 @@ test('adc-init-lsp preserves unrelated settings and is idempotent', async () => 
     assert.equal(vscode['editor.tabSize'], 4);
     assert.equal(vscode['yaml.schemaStore.enable'], true);
     assert.deepEqual(vscode['yaml.schemas']['./custom.schema.json'], ['**/custom.yaml']);
+    assert.equal(
+      Object.hasOwn(
+        vscode['yaml.schemas'],
+        './old/any-dsl-core/assets/schemas/adc.schema.yaml',
+      ),
+      false,
+    );
     assert.equal(Object.keys(vscode['yaml.schemas']).length, 3);
 
     const zed = await readJson(join(directory, '.zed', 'settings.json'));
@@ -94,6 +111,10 @@ test('adc-init-lsp preserves unrelated settings and is idempotent', async () => 
     assert.equal(zed.theme, 'One Dark');
     assert.equal(yaml.schemaStore.enable, true);
     assert.deepEqual(yaml.schemas['./custom.schema.json'], ['**/custom.yaml']);
+    assert.equal(
+      Object.hasOwn(yaml.schemas, 'any-dsl-core/assets/schemas/adc.schema.yaml'),
+      false,
+    );
     assert.equal(Object.keys(yaml.schemas).length, 3);
 
     const vscodeBefore = await readFile(join(directory, '.vscode', 'settings.json'), 'utf8');
